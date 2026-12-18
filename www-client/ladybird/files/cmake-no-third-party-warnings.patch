@@ -1,0 +1,23 @@
+The vendored WUFFS amalgamation and some system libraries trip
+-Wsuggest-override and -Wcalloc-transposed-args (the latter is a false
+positive: calloc(sizeof(T), n) and calloc(n, sizeof(T)) are identical).
+-Wall re-enables those warning groups, so they must be disabled after it
+to stay suppressed under the build's -Werror.
+
+They are C++-only options; add_cxx_compile_options() would also pass
+them to C (e.g. the generated wayland protocol files), where GCC rejects
+them under -Werror, so use add_cxx_only_compile_options() instead.
+
+--- a/Meta/CMake/compile_options.cmake
++++ b/Meta/CMake/compile_options.cmake
+@@ -115,6 +115,10 @@
+ 
+ if (NOT MSVC)
+     add_cxx_compile_options(-Wall -Wextra)
++    # The vendored WUFFS amalgamation and some system libraries trip -Wsuggest-override and
++    # -Wcalloc-transposed-args. -Wall above re-enables those groups, so they must be disabled
++    # after it to stay suppressed under -Werror.
++    add_cxx_only_compile_options(-Wno-suggest-override -Wno-calloc-transposed-args)
+     add_cxx_compile_options(-fno-exceptions)
+     add_cxx_compile_options(-ffp-contract=off)
+     add_cxx_compile_options(-fstrict-flex-arrays=2)

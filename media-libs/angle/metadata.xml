@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>web@bennypowers.com</email>
+		<name>Benny Powers</name>
+	</maintainer>
+	<upstream>
+		<remote-type>github</remote-type>
+		<remote-name>google/angle</remote-name>
+	</upstream>
+	<longdescription lang="en">
+		ANGLE (Almost Native Graphics Layer Engine) is a translation layer that
+		provides an OpenGL ES 2.0/3.0 API on top of a native 3D API such as
+		Desktop OpenGL or Vulkan. This build targets the Linux OpenGL backend and
+		installs the libraries renamed (libEGL_angle / libGLESv2_angle) so they do
+		not collide with the system mesa EGL/GLESv2, along with the ANGLE-specific
+		headers and a `unofficial-angle` CMake package config.
+	</longdescription>
+</pkgmetadata>

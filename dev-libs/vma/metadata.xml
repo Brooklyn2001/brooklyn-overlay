@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>web@bennypowers.com</email>
+		<name>Benny Powers</name>
+	</maintainer>
+	<upstream>
+		<remote-type>github</remote-type>
+		<remote-name>GPUOpen-LibrariesAndSDKs/VulkanMemoryAllocator</remote-name>
+	</upstream>
+	<longdescription lang="en">
+		Vulkan Memory Allocator (VMA) is a simple and convenient way to manage
+		Vulkan memory allocation. It is a single-header library: consumers include
+		&lt;vk_mem_alloc.h&gt; and, in exactly one translation unit, define
+		VMA_IMPLEMENTATION before including it to pull in the implementation.
+		Installs the header and a CMake package config exposing the
+		GPUOpen::VulkanMemoryAllocator interface target.
+	</longdescription>
+</pkgmetadata>

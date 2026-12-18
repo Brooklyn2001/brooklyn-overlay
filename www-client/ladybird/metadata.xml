@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>web@bennypowers.com</email>
+		<name>Benny Powers</name>
+	</maintainer>
+	<longdescription>
+		Ladybird is a truly independent web browser. It ships its own
+		implementations of most key components: HTML parsing, a CSS engine,
+		layout, JavaScript (JSC) and WebAssembly, on top of system libraries
+		for graphics (Skia), text shaping (HarfBuzz) and video (FFmpeg).
+	</longdescription>
+	<upstream>
+		<remote-id type="github">LadybirdBrowser/ladybird</remote-id>
+		<bugs-to>https://github.com/LadybirdBrowser/ladybird/issues</bugs-to>
+		<doc>https://docs.ladybird.org</doc>
+	</upstream>
+</pkgmetadata>

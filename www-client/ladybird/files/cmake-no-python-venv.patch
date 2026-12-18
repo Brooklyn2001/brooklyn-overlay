@@ -1,0 +1,17 @@
+The ladybird_python_environment target pip-installs the test and
+linter requirements (ruff, pyright, ...) into a managed venv at build
+time, which needs network access. It is only consumed by the test
+infrastructure (Tests/LibWeb/test-web); the ebuild builds with
+BUILD_TESTING=OFF and never runs tests, so keep the target out of ALL.
+
+--- a/Meta/CMake/python_environment.cmake
++++ b/Meta/CMake/python_environment.cmake
+@@ -31,5 +31,7 @@
+     DEPENDS "${python_environment_script}" "${python_requirements}"
+     COMMENT "Preparing Python environment for tests and linters"
+     VERBATIM
+ )
+-add_custom_target(ladybird_python_environment DEPENDS "${python_environment}/.ready")
++# EXCLUDE_FROM_ALL: preparing the venv runs pip at build time (needs network);
++# only the test infrastructure depends on it.
++add_custom_target(ladybird_python_environment EXCLUDE_FROM_ALL DEPENDS "${python_environment}/.ready")

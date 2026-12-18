@@ -1,0 +1,15 @@
+#!/sbin/openrc-run
+
+description="AmneziaVPN background service"
+command="/opt/AmneziaVPN/bin/AmneziaVPN-service"
+command_background=true
+pidfile="/run/${RC_SVCNAME}.pid"
+
+export LD_LIBRARY_PATH="/opt/AmneziaVPN/lib:/opt/AmneziaVPN/bin"
+export QT_PLUGIN_PATH="/opt/AmneziaVPN/plugins"
+export QML2_IMPORT_PATH="/opt/AmneziaVPN/qml"
+
+depend() {
+	need net
+	after firewall
+}

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+  <maintainer type="person">
+    <email>blshkv@pentoo.org</email>
+    <name>Anton Bolshakov</name>
+  </maintainer>
+  <upstream>
+    <remote-id type="github">elfmz/far2l</remote-id>
+  </upstream>
+  <use>
+    <flag name="archive">Enable arhive support</flag>
+    <flag name="nfs">Enable nfs support</flag>
+    <flag name="sftp">Enable sftp support</flag>
+    <flag name="colorer">Enable colorer</flag>
+    <flag name="chardet">Enable encoding detector library</flag>
+    <flag name="webdav">Enable webdav support</flag>
+  </use>
+</pkgmetadata>

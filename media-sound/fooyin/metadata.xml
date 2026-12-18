@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>sighunter@gmx.de</email>
+		<name>Sebastian Engel</name>
+	</maintainer>
+	<maintainer type="person">
+		<email>casta@xwing.info</email>
+		<name>Guillaume Castagnino</name>
+	</maintainer>
+	<use>
+		<flag name="gme">Enable support for game music emulation using <pkg>media-libs/game-music-emu</pkg></flag>
+		<flag name="mpg123">Enable peg decoding plugin using <pkg>media-sound/mpg123-base</pkg></flag>
+		<flag name="openmpt">Build the OpenMPT input plugin using <pkg>media-libs/libopenmpt</pkg></flag>
+		<flag name="pipewire">Enable sound support via native PipeWire backend</flag>
+		<flag name="projectm">Enable projectm visualization support using <pkg>media-libs/libprojectm</pkg></flag>
+		<flag name="replaygain">Enable support for Replay Gain scanning using <pkg>media-libs/libebur128</pkg> instead of using ffmpeg</flag>
+		<flag name="soundtouch">Enable sound manipulation support using <pkg>media-libs/libsoundtouch</pkg></flag>
+		<flag name="soxr">Enable ressampling using <pkg>media-libs/soxr</pkg></flag>
+	</use>
+	<upstream>
+		<remote-id type="github">fooyin/fooyin</remote-id>
+	</upstream>
+</pkgmetadata>
+
