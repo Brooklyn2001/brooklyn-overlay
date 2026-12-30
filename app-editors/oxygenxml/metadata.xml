@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>brooklyn@localhost</email>
+		<name>Brooklyn</name>
+	</maintainer>
+	<longdescription>
+		Oxygen XML Editor is a cross-platform tool for XML, XSD, DTD, XSLT, XQuery, 
+		Relax NG, Schematron, and Web development.
+	</longdescription>
+	<upstream>
+		<remote-id type="cpe">cpe:/a:syncro_soft:oxygen_xml_editor</remote-id>
+	</upstream>
+</pkgmetadata>
