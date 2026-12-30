@@ -11,7 +11,7 @@ SRC_URI="https://repo.yandex.ru/yandex-browser/deb/pool/main/y/yandex-browser-st
 LICENSE="Yandex-EULA"
 SLOT="0"
 KEYWORDS="-* ~amd64"
-IUSE="+autoupdate +ffmpeg-codecs wayland"
+IUSE="+autoupdate wayland"
 RESTRICT="bindist mirror strip"
 
 RDEPEND="
@@ -42,7 +42,7 @@ RDEPEND="
 	x11-libs/libxshmfence
 	x11-libs/pango
 	autoupdate? ( net-misc/curl )
-	ffmpeg-codecs? ( media-video/ffmpeg-chromium )
+	sys-fs/squashfs-tools[lzma]
 "
 
 S="${WORKDIR}"
@@ -79,10 +79,6 @@ src_install() {
 	done
 
 	fperms 4755 /opt/yandex/browser/yandex_browser-sandbox
-
-	if use ffmpeg-codecs; then
-		dosym ../../../usr/$(get_libdir)/chromium/libffmpeg.so /opt/yandex/browser/libffmpeg.so
-	fi
 
 	dodir /usr/bin
 	cat << "WRAP" > "${ED}/usr/bin/yandex-browser" || die
@@ -124,4 +120,13 @@ TMR
 
 		systemd_dounit "${T}/update-yandex-browser.service" "${T}/update-yandex-browser.timer"
 	fi
+}
+
+pkg_postinst() {
+	xdg_pkg_postinst
+	/opt/yandex/browser/update_codecs /opt/yandex/browser || ewarn "Не удалось автоматически загрузить libffmpeg.so"
+}
+
+pkg_prerm() {
+	rm -f "${EROOT}/opt/yandex/browser/libffmpeg.so"
 }

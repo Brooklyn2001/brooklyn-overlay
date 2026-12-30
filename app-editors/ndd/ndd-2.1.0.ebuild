@@ -3,23 +3,24 @@
 
 EAPI=8
 
-inherit cmake
-
-MY_PN="notepad--"
+inherit cmake git-r3
 
 DESCRIPTION="Cross-platform text editor written in C++ (Notepad++ alternative)"
 HOMEPAGE="https://github.com/Brooklyn2001/notepad--"
-SRC_URI="https://github.com/Brooklyn2001/notepad--/archive/refs/tags/v${PV}.tar.gz -> ${P}.tar.gz"
-S="${WORKDIR}/notepad---${PV}"
+EGIT_REPO_URI="https://github.com/Brooklyn2001/notepad--"
+EGIT_BRANCH="master"
+# Фиксируем релиз: тег v2.1.0 — Qt6-only без Core5Compat + бэкпорт QScintilla 2.14.1
+EGIT_COMMIT="v2.1.0"
 
 LICENSE="GPL-3+"
 SLOT="0"
 KEYWORDS="amd64"
 
 # PrintSupport входит в qtbase (отдельного USE-флага нет);
-# sql+sqlite — драйвер QSQLITE для плагина ndd-edi.
+# sql+sqlite — драйвер QSQLITE для плагина ndd-edi;
+# icu — QStringDecoder/QStringEncoder для произвольных кодировок (CP1251/KOI8-R/GBK/…).
 RDEPEND="
-	dev-qt/qtbase:6[X,concurrent,gui,network,sql,sqlite,widgets,xml]
+	dev-qt/qtbase:6[X,concurrent,gui,icu,network,sql,sqlite,widgets,xml]
 "
 DEPEND="${RDEPEND}"
 BDEPEND="
